@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كروت المعارض</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كروت المعارض">
+<meta name="theme-color" content="#12403a">
+<style>
+:root{--bg:#e9eeec;--card:#fff;--ink:#14302b;--mute:#5a6f6a;--line:#cfdad6;--brand:#12403a;--onbrand:#fff;--go:#c8440d;--soft:#dde8e4;--bad:#b3261e;--star:#9a5b00;--starbg:#ffe9c2}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a18;--card:#162825;--ink:#e6efec;--mute:#9db3ad;--line:#2b423d;--brand:#0f332e;--soft:#21403a;--bad:#ff8a80;--go:#d2500f;--star:#ffd48a;--starbg:#4a3407}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--onbrand);padding:calc(env(safe-area-inset-top) + 10px) 16px 12px}
+.bar{display:flex;align-items:center;gap:10px;max-width:720px;margin:auto}
+.bar .grow{flex:1;min-width:0}
+h1{font-size:19px;margin:0;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:13px;opacity:.85;display:block;text-align:right;padding:0;color:inherit}
+.hb{min-width:44px;height:44px;border-radius:12px;background:#ffffff22;color:#fff;padding:0 13px;font-weight:600}
+main{max-width:720px;margin:auto;padding:14px 14px calc(110px + env(safe-area-inset-bottom))}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input:not([type=file]),select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:9px 12px;font-size:16px}
+textarea{min-height:76px;resize:vertical;display:block}
+.ltr{direction:ltr;text-align:left}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 15px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:var(--card);border-radius:14px;padding:10px;margin-bottom:9px;border:1px solid var(--line)}
+.th{width:84px;height:54px;flex:none;border-radius:7px;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:12px}
+.row .t{flex:1;min-width:0}
+.row b,.row small{display:block;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--mute);font-size:14px}
+.no{flex:none;font-weight:700;font-variant-numeric:tabular-nums;background:var(--soft);border-radius:8px;padding:2px 9px;font-size:15px}
+.no.A{background:var(--starbg);color:var(--star)}
+.fab{position:fixed;z-index:4;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--go);color:#fff;border-radius:30px;height:60px;padding:0 32px;font-size:19px;font-weight:700;box-shadow:0 5px 18px #0005;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:50px 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+section input:not([type=file]),section select,section textarea{background:var(--bg)}
+section h2{font-size:16px;margin:0 0 10px}
+.tag{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--mute);font-size:15px}
+.tag strong{font-size:26px;line-height:1;color:var(--ink);background:var(--soft);padding:9px 14px;border-radius:10px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ph button{position:relative;aspect-ratio:3/2;border-radius:9px;overflow:hidden;background:var(--soft);padding:0;color:var(--mute);font-size:13px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph em{position:absolute;bottom:0;inset-inline:0;background:#000a;color:#fff;font-style:normal;font-size:12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{min-height:48px;border-radius:11px;background:var(--soft);font-weight:600;padding:8px 12px;text-align:center;text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:center;width:100%}
+.btn.go{background:var(--go);color:#fff}.btn.bad{color:var(--bad);background:transparent;border:1px solid var(--line)}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:46px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.price{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.price:first-child{border:0;padding-top:0;margin-top:0}
+.lnk{min-height:44px;color:var(--bad);padding:0 4px;font-size:15px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}section .chip{background:var(--bg)}section .chip[aria-pressed=true]{background:var(--ink)}
+.add{display:flex;gap:8px;margin-top:10px}.add input{flex:1;min-width:0}.add .btn{width:auto;flex:none;padding:8px 18px}
+.opt{display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--line)}.opt:last-child{border:0}.opt span{flex:1;min-width:0;overflow-wrap:anywhere}
+.net button{background:var(--card)}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 10px}
+#view{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+#view .im{flex:1;overflow:auto;display:grid;place-items:center}
+#view img{max-width:100%;max-height:100%}
+#view .bar{padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;width:100%}
+#toast{position:fixed;z-index:30;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline:20px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;text-align:center}
+.st{font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="bar" id="hd"></div></header>
+<main id="m"></main>
+<button class="fab" id="fab" data-a="new">كرت جديد</button>
+<div id="view" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="lib" accept="image/*" multiple hidden>
+<input type="file" id="rst" accept=".json,application/json" hidden>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), FV='10.12.2', FB='https://www.gstatic.com/firebasejs/'+FV+'/';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/٫/g,'.').replace(/٬/g,',');
+const norm=s=>digits(s||'').toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let tt;function toast(t,ms=2600){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,ms)}
+
+/* ---------- التخزين على الجهاز ---------- */
+let db;
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('fair-cards',1);
+ r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('cards',{keyPath:'id'});d.createObjectStore('photos',{keyPath:'id'});d.createObjectStore('queue',{keyPath:'k'});d.createObjectStore('kv')};
+ r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(stores,mode,fn)=>new Promise((ok,no)=>{const t=db.transaction(stores,mode);let r;try{r=fn(t)}catch(e){return no(e)}
+ t.oncomplete=()=>ok(r&&'result'in r?r.result:undefined);t.onerror=t.onabort=()=>no(t.error||new Error('db'))});
+const get=(s,k)=>tx([s],'readonly',t=>t.objectStore(s).get(k));
+const all=s=>tx([s],'readonly',t=>t.objectStore(s).getAll());
+const keys=s=>tx([s],'readonly',t=>t.objectStore(s).getAllKeys());
+const put=(s,v,k)=>tx([s],'readwrite',t=>t.objectStore(s).put(v,k));
+const del=(s,k)=>tx([s],'readwrite',t=>t.objectStore(s).delete(k));
+/* الحفظ وقائمة الرفع بعملية وحدة: يا بينحفظوا سوا يا ولا واحد */
+const saveQ=(s,v)=>tx([s,'queue'],'readwrite',t=>{t.objectStore(s).put(v);t.objectStore('queue').put({k:s+':'+v.id,s,id:v.id,ts:uid()})});
+const dropPhoto=id=>tx(['photos','queue'],'readwrite',t=>{t.objectStore('photos').delete(id);t.objectStore('queue').put({k:'photos:'+id,s:'photos',id,gone:1,ts:uid()})});
+
+let CARDS=new Map(), FAIR={name:'',date:today()}, S={v:'home',q:'',flt:'all',fair:'',act:'',cur:null}, pending=0, MODE='on';
+/* خيارات شغل الشركات: سجل خاص بينرفع مع الكروت */
+const OPT='_opts',opts=()=>CARDS.get(OPT)?.list||['قماش فرو','إمبلاج كرتون'];
+const setOpts=list=>{const o={id:OPT,list,deleted:true,updatedAt:Date.now()};CARDS.set(OPT,o);return saveQ('cards',o).then(sync,saveErr)};
+const allActs=()=>{const m=new Map();for(const x of[...opts(),...live().flatMap(c=>c.acts)])if(!m.has(norm(x)))m.set(norm(x),x);return[...m.values()]};
+const fix=c=>{if(c.id===OPT)return c;c.acts||=[];c.log||=[];c.todo||={};c.prices||=[];c.photos||=[];
+ if(c.does){if(c.does.length<=30&&!c.acts.length)c.acts=[c.does.trim()];else c.notes=[c.does,c.notes].filter(Boolean).join('\n');c.does=''}return c};
+const live=()=>[...CARDS.values()].filter(c=>!c.deleted);
+const saveErr=e=>{console.error(e);toast('ما انحفظ! ممكن مساحة الجهاز ممتلئة',6000)};
+
+/* ---------- الكرت ---------- */
+const RATE={A:'مهم جداً',B:'عادي',C:'للأرشيف'}, TODO={quote:'الأسعار',sample:'العينات',contact:'التواصل'},STATE=['مش مطلوب','بانتظار','وصلت'],stl=(k,v)=>k==='contact'&&v===2?'تم':STATE[v||0];
+const CUR=['USD','EUR','CNY','EGP','TRY','GBP','AED','SAR','INR'], TERM=['','EXW','FOB','CFR','CIF','DDP'];
+const blank=()=>({id:uid(),no:0,company:'',acts:[],log:[],notes:'',person:'',job:'',phone:'',whatsapp:'',email:'',web:'',country:'',booth:'',rating:'B',todo:{},prices:[],photos:[],thumb:'',fair:FAIR.name,fairDate:FAIR.date,createdAt:Date.now(),updatedAt:0,deleted:false});
+let saveT;
+function touch(c,now){
+ if(!c.no){c.no=Math.max(0,...[...CARDS.values()].map(x=>x.no||0))+1;CARDS.set(c.id,c);const n=$('#num');if(n){n.innerHTML=numTag(c)}}
+ c.updatedAt=Date.now();clearTimeout(saveT);
+ const go=()=>{saveT=0;return saveQ('cards',structuredClone(c)).then(sync,saveErr)};
+ if(now)return go();saveT=setTimeout(go,350);touch.go=go}
+const flush=()=>{if(saveT){clearTimeout(saveT);return touch.go()}};
+const numTag=c=>c.no?`<strong>${c.no}</strong><span>اكتب هالرقم على الكرت الورقي</span>`:'<span>الرقم بيطلع أول ما تصور أو تكتب</span>';
+
+/* ---------- الصور ---------- */
+async function shrink(file){
+ const url=URL.createObjectURL(file),im=new Image();
+ try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('img'));im.src=url});
+ const draw=(max,q)=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  const u=c.toDataURL('image/jpeg',q);c.width=c.height=0;return u};
+ let out;for(const[m,q]of[[1500,.75],[1500,.6],[1300,.55],[1100,.5],[900,.45],[700,.4]]){out=draw(m,q);if(out.length<190000)break}
+ return{data:out,thumb:draw(200,.6)}}finally{URL.revokeObjectURL(url)}}
+let kind='front';
+async function addPhotos(files){const c=S.cur;if(!c||!files.length)return;toast('عم جهّز الصورة…');
+ for(const f of files){try{const p=await shrink(f),id=uid();
+  await saveQ('photos',{id,cardId:c.id,kind,data:p.data,at:Date.now()});
+  c.photos.push({id,kind});if(kind==='front'||!c.thumb)c.thumb=p.thumb;await touch(c,true)}
+  catch(e){console.error(e);toast('ما قدرت أحفظ هالصورة، جرب مرة تانية',5000);return}}
+ toast('انحفظت الصورة');if(S.cur===c)drawPhotos()}
+async function photo(id){const p=await get('photos',id);if(p)return p;
+ if(!F.user||MODE==='off')return null;try{const d=await F.fs.getDoc(F.fs.doc(F.db,'users',F.user.uid,'photos',id));if(!d.exists())return null;
+  const x=d.data(),r={id,cardId:x.cardId,kind:x.kind,data:x.data,at:x.at};await put('photos',r);return r}catch{return null}}
+const KIND={front:'وجه الكرت',back:'ظهر الكرت',product:'منتج'};
+async function drawPhotos(){const c=S.cur,b=$('#ph');if(!b)return;
+ const ps=await Promise.all(c.photos.map(p=>photo(p.id)));if(S.cur!==c||!$('#ph'))return;
+ b.innerHTML=c.photos.map((p,i)=>`<button data-a="view" data-id="${esc(p.id)}">${ps[i]?`<img src="${esc(ps[i].data)}" alt="${KIND[p.kind]||''}">`:'الصورة لسا ما نزلت'}<em>${KIND[p.kind]||''}</em></button>`).join('')}
+async function viewer(id){const p=await photo(id);if(!p)return toast('الصورة مو على هالجهاز، شغّل أونلاين لتنزل');
+ const v=$('#view');v.innerHTML=`<div class="bar"><button class="hb" data-a="closeview">إغلاق</button><span class="grow"></span><button class="hb" data-a="delphoto" data-id="${esc(id)}">حذف الصورة</button></div><div class="im"><img src="${esc(p.data)}" alt="صورة"></div>`;v.hidden=false}
+
+/* ---------- توزيع نص الكرت ---------- */
+function parseCard(t){t=digits(t).replace(/[\u200e\u200f\u202a-\u202e]/g,'');const o={};
+ o.email=(t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)||[''])[0];
+ const noMail=t.replace(/[\w.+-]+@[\w.-]+/g,' ');
+ o.web=(noMail.match(/(?:https?:\/\/|www\.)[^\s,،]+/i)||noMail.match(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|cn|eg|tr|de|it|in|ae|sa|co|eu)\b(?:\/\S*)?/i)||[''])[0];
+ const L=t.split(/\n+/).map(s=>s.trim()).filter(Boolean),ph=[];
+ for(const l of L){if(/fax|فاكس/i.test(l)&&!/tel|phone|mob|هاتف|تلفون/i.test(l))continue;
+  for(const m of l.matchAll(/(?:\+|00)?\(?\d[\d\s().\-]{6,20}\d/g)){const n=m[0].replace(/[^\d+]/g,'');if(n.length<8||n.length>16)continue;
+   const before=l.slice(0,m.index);if(/(fax|فاكس)[^\d]*$/i.test(before))continue;
+   ph.push({n,wa:/whats|wechat\s*\/\s*whats|واتس/i.test(l),mob:/mob|cell|جوال|موبايل|محمول|\bM\s*[:.]/i.test(l)})}}
+ const wa=ph.find(p=>p.wa),mb=ph.find(p=>p.mob);
+ o.whatsapp=wa?wa.n:'';o.phone=(mb||ph.find(p=>!p.wa)||ph[0]||{n:''}).n;
+ o.company=L.find(l=>!/@|www\.|https?:/i.test(l)&&/\b(co\.?|ltd|limited|llc|inc|corp|gmbh|s\.?p\.?a|s\.?a\.?e|a\.?ş|company|group|industr\w*|trading|factory|manufactur\w*|technolog\w*)\b|شركة|مؤسسة|مصنع|مجموعة/i.test(l))||'';
+ return o}
+
+/* ---------- الشاشات ---------- */
+const fld=(k,l,o={})=>`<label class="f"><span>${l}</span><input data-f="${k}" value="${esc(S.cur[k])}" class="${o.ltr?'ltr':''}" ${o.at||''} autocomplete="off"></label>`;
+const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+function status(){const e=$('#st');if(!e)return;
+ e.textContent=MODE==='off'?(pending?`أوفلاين، بانتظار الرفع: ${pending}`:'أوفلاين'):!F.cfg?'محفوظ على الموبايل فقط':!F.user?(F.ready?'سجّل دخول عشان يرفع':'محفوظ على الموبايل'):F.err?'محفوظ على الموبايل، الرفع ما زبط':pending?`بانتظار الرفع: ${pending}`:'كلشي مرفوع'}
+function render(){const h=$('#hd'),m=$('#m');$('#fab').hidden=S.v!=='home';({home,edit,set})[S.v](h,m);status()}
+function home(h,m){
+ h.innerHTML=`<button class="grow sub" data-a="set"><h1>${esc(FAIR.name||'كروت المعارض')}</h1><span id="st"></span></button><button class="hb" data-a="set">الإعدادات</button>`;
+ const fairs=[...new Set(live().map(c=>c.fair).filter(Boolean))];if(S.fair&&!fairs.includes(S.fair))S.fair='';
+ m.innerHTML=`${FAIR.name?'':`<section><h2>اسم المعرض</h2><p class="hint">اكتبه مرة وحدة، وبينكتب لحاله على كل كرت جديد.</p><label class="f"><span>الاسم</span><input id="fn"></label><button class="btn" data-a="fair">حفظ</button></section>`}
+ <div class="seg net">${[['off','أوفلاين'],['on','أونلاين']].map(([k,l])=>`<button data-a="mode" data-k="${k}" aria-pressed="${MODE===k}">${l}</button>`).join('')}</div><p class="hint" id="netp"></p>
+ <input id="q" type="search" placeholder="اسم الشركة، الشخص، الرقم أو الشغل" aria-label="بحث" value="${esc(S.q)}">
+ <div class="chips">${[['all','الكل'],['A','مهم جداً'],['todo','بانتظار'],['got','وصلت'],['miss','ناقص بيانات']].map(([k,l])=>`<button class="chip" data-a="flt" data-k="${k}" aria-pressed="${S.flt===k}">${l}</button>`).join('')}</div>
+ <label class="f"><select id="fa" aria-label="شغل الشركة"><option value="">كل الأشغال</option>${allActs().map(a=>`<option value="${esc(a)}" ${a===S.act?'selected':''}>${esc(a)} (${live().filter(c=>has(c,a)).length})</option>`).join('')}</select></label>
+ ${fairs.length>1?`<label class="f"><select id="ff" aria-label="المعرض"><option value="">كل المعارض</option>${fairs.map(f=>`<option ${f===S.fair?'selected':''}>${esc(f)}</option>`).join('')}</select></label>`:''}
+ <div id="list"></div>`;netText();list()}
+const has=(c,a)=>c.acts.some(x=>norm(x)===norm(a));
+const netText=()=>{const e=$('#netp');if(e)e.textContent=MODE==='off'?'البرنامج ما بيرفع ولا بينزّل شي. كلشي عم ينحفظ على الموبايل.':'البرنامج بيرفع وبينزّل لما يكون في نت.'};
+const hay=c=>norm([c.company,c.person,...c.acts].join(' '));
+/* رقم قصير = رقم الكرت، رقم طويل = تلفون أو واتساب */
+const hit=(c,k)=>hay(c).includes(k)||(/^\+?\d+$/.test(k)&&(k.length<5?String(c.no)===k:(c.phone+' '+c.whatsapp).replace(/[^\d ]/g,'').includes(k.replace('+',''))));
+const follow=c=>[Object.keys(TODO).filter(k=>c.todo[k]).map(k=>`${TODO[k]}: ${stl(k,c.todo[k])}`).join('، '),c.log.find(l=>l.t.trim())?.t].filter(Boolean);
+const isTodo=c=>Object.values(c.todo||{}).some(v=>v===1), isGot=c=>Object.values(c.todo).some(v=>v===2);
+function list(){const w=norm(S.q).split(/\s+/).filter(Boolean);
+ const r=live().filter(c=>(!S.fair||c.fair===S.fair)&&(S.flt==='all'||(S.flt==='A'&&c.rating==='A')||(S.flt==='todo'&&isTodo(c))||(S.flt==='got'&&isGot(c))||(S.flt==='miss'&&(!c.company||!c.acts.length)))&&(!S.act||has(c,S.act))).filter(c=>w.every(k=>hit(c,k))).sort((a,b)=>b.createdAt-a.createdAt);
+ $('#list').innerHTML=r.length?r.map(c=>`<button class="row" data-a="open" data-id="${esc(c.id)}">${c.thumb?`<img class="th" src="${esc(c.thumb)}" alt="">`:'<span class="th">بلا صورة</span>'}<span class="t"><b dir="auto">${esc(c.company||'بدون اسم')}</b><small dir="auto">${esc(c.acts.join('، ')||'حدد شغل الشركة')}</small>${follow(c).map(x=>`<small>${esc(x)}</small>`).join('')}${c.prices[0]&&c.prices[0].price?`<small><bdi>${esc(c.prices[0].product)}</bdi> <bdi>${esc(c.prices[0].price)} ${esc(c.prices[0].cur)}</bdi>${c.prices.length>1?` (+${c.prices.length-1})`:''}</small>`:''}</span><span class="no ${esc(c.rating)}">${c.no}</span></button>`).join(''):`<div class="empty">${live().length?'ما في نتيجة لهالبحث.':'لسا ما في كروت. اضغط «كرت جديد» وصوّر أول كرت.'}</div>`}
+function edit(h,m){const c=S.cur;
+ h.innerHTML=`<button class="hb" data-a="back">تم</button><div class="grow"><h1 dir="auto" style="text-align:right">${esc(c.company||(c.no?'كرت رقم '+c.no:'كرت جديد'))}</h1><span class="sub" id="st"></span></div><button class="hb" data-a="next">كرت تاني</button>`;
+ m.innerHTML=`<section><div class="tag" id="num">${numTag(c)}</div>
+ <button class="btn go" data-a="shot" data-k="front">صوّر وجه الكرت</button>
+ <div class="btns" style="margin-top:8px"><button class="btn" data-a="shot" data-k="back">ظهر الكرت</button><button class="btn" data-a="shot" data-k="product">منتج أو ستاند</button></div>
+ <button class="lnk" style="color:inherit;text-decoration:underline" data-a="lib">اختيار من الألبوم</button><div class="ph" id="ph"></div></section>
+ <section>${fld('company','اسم الشركة')}${fld('person','اسم الشخص')}<div class="f"><span>شو بتشتغل الشركة (فيك تختار أكتر من واحد)</span><div class="wrap" id="acts">${actBtns()}</div><div class="add"><input id="na" placeholder="شغل جديد مو بالقائمة" aria-label="شغل جديد"><button class="btn" data-a="addact">إضافة</button></div></div>
+ <div class="f"><span>الأهمية</span><div class="seg">${Object.entries(RATE).map(([k,l])=>`<button data-a="rate" data-k="${k}" aria-pressed="${c.rating===k}">${l}</button>`).join('')}</div></div>
+ <label class="f" style="margin:0"><span>ملاحظات وقت المعرض</span><textarea data-f="notes">${esc(c.notes)}</textarea></label></section>
+ <section><h2>الأسعار</h2><div id="prices">${prices()}</div><button class="btn" data-a="addprice">إضافة سعر</button></section>
+ <section><h2>المتابعة بعد المعرض</h2><div id="todo">${todos()}</div><button class="btn" data-a="addlog" style="margin:6px 0 12px">إضافة ملاحظة متابعة</button><div id="log">${logs()}</div></section>
+ <section><h2>بيانات التواصل</h2><label class="f"><span>الصق نص الكرت هون، وبيتوزع على الخانات الفاضية</span><textarea id="paste" dir="auto"></textarea></label><button class="btn" data-a="parse" style="margin-bottom:14px">وزّع النص</button>
+ ${fld('job','وظيفته')}${fld('phone','التلفون',{ltr:1,at:'type="tel" data-n'})}${fld('whatsapp','واتساب (مع كود البلد)',{ltr:1,at:'type="tel" data-n'})}${fld('email','الإيميل',{ltr:1,at:'type="email" autocapitalize="off"'})}${fld('web','الموقع',{ltr:1,at:'inputmode="url" autocapitalize="off"'})}<div class="g2">${fld('country','البلد')}${fld('booth','رقم الستاند')}</div><div class="btns" id="act">${acts()}</div></section>
+ <section><h2>المعرض</h2>${fld('fair','اسم المعرض')}${fld('fairDate','التاريخ',{at:'type="date"'})}</section>
+ <button class="btn bad" data-a="del">حذف الكرت</button>`;drawPhotos()}
+const todos=()=>Object.entries(TODO).map(([k,l])=>`<div class="f"><span>${l}</span><div class="seg">${[0,1,2].map(v=>`<button data-a="todo" data-k="${k}" data-v="${v}" aria-pressed="${(S.cur.todo[k]||0)===v}">${stl(k,v)}</button>`).join('')}</div></div>`).join('');
+const logs=()=>S.cur.log.map((l,i)=>`<div class="price" data-i="${i}"><label class="f" style="margin:0"><span>${esc(l.d)}</span><textarea data-l dir="auto" placeholder="مثلاً: وصلت الأسعار بس غالية">${esc(l.t)}</textarea></label><button class="lnk" data-a="dellog" data-i="${i}">حذف الملاحظة</button></div>`).join('');
+const actBtns=()=>allActs().map(a=>`<button class="chip" data-a="act" data-k="${esc(a)}" aria-pressed="${has(S.cur,a)}">${esc(a)}</button>`).join('');
+function acts(){const c=S.cur,w=(c.whatsapp||'').replace(/\D/g,'').replace(/^00/,''),web=c.web&&(/^https?:\/\//i.test(c.web)?c.web:'https://'+c.web.replace(/^[a-z]+:/i,''));
+ return[c.phone&&['tel:'+c.phone.replace(/[^\d+]/g,''),'اتصال'],w&&['https://wa.me/'+w,'واتساب'],c.email&&['mailto:'+c.email,'إيميل'],web&&[web,'الموقع']].filter(Boolean).map(([u,l])=>`<a class="btn" href="${esc(u)}" ${/^http/.test(u)?'target="_blank" rel="noopener"':''}>${l}</a>`).join('')}
+const prices=()=>S.cur.prices.map((p,i)=>`<div class="price" data-i="${i}"><label class="f"><span>المنتج</span><input data-p="product" value="${esc(p.product)}"></label>
+ <div class="g2"><label class="f"><span>السعر</span><input data-p="price" data-n inputmode="decimal" class="ltr" value="${esc(p.price)}"></label><label class="f"><span>العملة</span><select data-p="cur">${opt(CUR,p.cur)}</select></label>
+ <label class="f"><span>لكل (قطعة، كيلو…)</span><input data-p="unit" value="${esc(p.unit)}"></label><label class="f"><span>أقل كمية</span><input data-p="moq" dir="auto" data-n value="${esc(p.moq)}"></label>
+ <label class="f"><span>شرط التسليم</span><select data-p="term">${opt(TERM,p.term)}</select></label><label class="f"><span>مدة التوريد</span><input data-p="lead" dir="auto" data-n value="${esc(p.lead)}"></label></div>
+ <button class="lnk" data-a="delprice" data-i="${i}">حذف هالسعر</button></div>`).join('');
+function set(h,m){
+ h.innerHTML=`<button class="hb" data-a="home">رجوع</button><div class="grow"><h1>الإعدادات</h1><span class="sub" id="st"></span></div>`;
+ m.innerHTML=`<section><h2>المعرض الحالي</h2><label class="f"><span>الاسم</span><input id="fn" value="${esc(FAIR.name)}"></label><label class="f"><span>التاريخ</span><input id="fd" type="date" value="${esc(FAIR.date)}"></label><button class="btn" data-a="fair">حفظ</button></section>
+ <section><h2>خيارات شغل الشركات</h2><div class="add"><input id="na" aria-label="شغل جديد" placeholder="مثلاً: سحابات"><button class="btn" data-a="addopt">إضافة</button></div>${allActs().map(a=>`<div class="opt"><span>${esc(a)}</span><button class="lnk" style="color:inherit" data-a="renopt" data-k="${esc(a)}">تعديل</button><button class="lnk" data-a="delopt" data-k="${esc(a)}">حذف</button></div>`).join('')}</section>
+ <section><h2>تصدير ونسخ</h2><p class="hint">Excel للشغل والمقارنة. النسخة الاحتياطية فيها كلشي مع الصور.</p><div class="btns"><button class="btn" data-a="xlsx">تصدير Excel</button><button class="btn" data-a="backup">نسخة احتياطية</button></div><button class="btn" style="margin-top:8px" data-a="restore">استرجاع نسخة</button></section>
+ <section><h2>الرفع على Firebase</h2>${!F.cfg?`<p class="hint">الصق كود firebaseConfig متل ما هو من موقع Firebase.</p><label class="f"><span>firebaseConfig</span><textarea id="cfg" class="ltr" autocapitalize="off" spellcheck="false"></textarea></label><button class="btn" data-a="cfg">حفظ الربط</button>`
+ :F.user?`<p class="hint">داخل باسم <bdi>${esc(F.user.email)}</bdi></p>${F.err?`<p class="hint">آخر خطأ: <bdi>${esc(F.err)}</bdi></p>`:''}<div class="btns"><button class="btn" data-a="sync">ارفع هلأ</button><button class="btn" data-a="out">خروج</button></div>`
+ :`<label class="f"><span>الإيميل</span><input id="em" type="email" class="ltr" autocomplete="username" autocapitalize="off"></label><label class="f"><span>كلمة السر</span><input id="pw" type="password" class="ltr" autocomplete="current-password"></label><button class="btn go" data-a="in">دخول</button><button class="lnk" data-a="uncfg">تغيير الربط</button>`}</section>
+ <p class="hint" id="use"></p>`;
+ navigator.storage?.estimate?.().then(e=>{const u=$('#use');if(u)u.textContent=`${live().length} شركة، المستخدم على الموبايل ${(e.usage/1048576).toFixed(1)} ميجا`}).catch(()=>{})}
+
+/* ---------- Firebase ---------- */
+const F={cfg:null,user:null,ready:false,err:''};
+function parseCfg(t){const o={};for(const k of['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']){const m=t.match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\'“”]([^"\'“”]+)["\'“”]'));if(m)o[k]=m[1].trim()}return o.apiKey&&o.projectId&&o.appId?o:null}
+let starting;
+function startFB(){if(!F.cfg||F.ready||MODE==='off')return Promise.resolve();return starting||=(async()=>{try{
+ const[a,au,fs]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore-lite.js')]);
+ const app=a.initializeApp(F.cfg);F.au=au;F.fs=fs;F.auth=au.getAuth(app);F.db=fs.getFirestore(app);F.ready=true;
+ au.onAuthStateChanged(F.auth,async u=>{F.user=u;F.err='';if(u){const old=await get('kv','uid');if(old&&old!==u.uid){await requeueAll();await del('kv','last')}await put('kv',u.uid,'uid')}if(S.v==='set')render();status();sync()})
+ }catch(e){console.warn(e)}finally{starting=null;status()}})()}
+const requeueAll=async()=>{const ph=await keys('photos');await tx(['queue'],'readwrite',t=>{const q=t.objectStore('queue');for(const c of CARDS.values())q.put({k:'cards:'+c.id,s:'cards',id:c.id,ts:uid()});for(const id of ph)q.put({k:'photos:'+id,s:'photos',id,ts:uid()})})};
+const lim=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('الإنترنت بطيء')),45000))]);
+let busy=false,again=false;
+async function sync(){pending=(await keys('queue')).length;status();
+ if(MODE==='off'||!F.cfg||!navigator.onLine)return;if(!F.ready){startFB();return}if(!F.user)return;if(busy){again=true;return}busy=true;
+ const{doc,collection,setDoc,deleteDoc,getDocs,query,where,serverTimestamp,Timestamp}=F.fs,me=F.user.uid,ref=(s,id)=>doc(F.db,'users',me,s,id);
+ const stop=()=>{if(MODE==='off')throw{code:'off'}};try{
+  /* تنزيل الجديد أول، عشان النسخة الأحدث هي اللي تضل */
+  const last=await get('kv','last')||0,col=collection(F.db,'users',me,'cards');
+  const sn=await lim(getDocs(last?query(col,where('sync','>',Timestamp.fromMillis(last-3e5))):col));stop();let mx=last,chg=false;
+  for(const d of sn.docs){const{sync:ts,...r}=d.data();if(ts)mx=Math.max(mx,ts.toMillis());const l=CARDS.get(r.id);
+   if((!l||r.updatedAt>l.updatedAt)&&!(S.v==='edit'&&S.cur?.id===r.id)){fix(r);CARDS.set(r.id,r);await put('cards',r);chg=true}}
+  /* رفع اللي بالانتظار: الصور قبل الكروت */
+  const q=(await all('queue')).sort((a,b)=>(b.s>a.s?1:-1));
+  for(const it of q){if(MODE==='off')break;if(it.gone)await lim(deleteDoc(ref('photos',it.id)));
+   else{const v=await get(it.s,it.id);if(v)await lim(setDoc(ref(it.s,it.id),it.s==='cards'?{...v,sync:serverTimestamp()}:v))}
+   const nowQ=await get('queue',it.k);if(nowQ&&nowQ.ts===it.ts)await del('queue',it.k);pending=(await keys('queue')).length;status()}
+  if(mx>last)await put('kv',mx,'last');F.err='';if(chg&&S.v==='home')list();
+ }catch(e){console.warn(e);if(e.code!=='off')F.err=e.code||e.message||'خطأ'}
+ busy=false;pending=(await keys('queue')).length;status();if(again){again=false;sync()}}
+
+/* ---------- ملفات ---------- */
+async function give(blob,name){const f=new File([blob],name,{type:blob.type});
+ if(/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+function zip(files){const T=zip.t||=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+ const crc=b=>{let c=~0;for(const x of b)c=T[(c^x)&255]^(c>>>8);return~c>>>0},E=new TextEncoder,out=[],cd=[];let off=0;
+ for(const[n,s]of files){const nb=E.encode(n),d=E.encode(s),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46)),k=crc(d);
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);h.setUint32(14,k,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,33,true);c.setUint32(16,k,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  out.push(h,nb,d);cd.push(c,nb);off+=30+nb.length+d.length}
+ const cs=cd.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...out,...cd,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(sheets){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/';
+ const cl=i=>i<26?String.fromCharCode(65+i):'A'+String.fromCharCode(39+i),x=s=>esc(String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,''));
+ const sh=rows=>`${X}<worksheet xmlns="${N}"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${rows[0].map((_,i)=>`<col min="${i+1}" max="${i+1}" width="${Math.min(45,Math.max(9,...rows.map(r=>String(r[i]??'').length+3)))}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,j)=>`<row r="${j+1}">${r.map((v,i)=>v===''||v==null?'':typeof v==='number'?`<c r="${cl(i)}${j+1}"><v>${v}</v></c>`:`<c r="${cl(i)}${j+1}" t="inlineStr"${j?'':' s="1"'}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`;
+ return zip([['[Content_Types].xml',`${X}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+ ['_rels/.rels',`${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',`${X}<workbook xmlns="${N}" xmlns:r="${R}"><sheets>${sheets.map((s,i)=>`<sheet name="${s[0]}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${P}relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId99" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',`${X}<styleSheet xmlns="${N}"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>`],
+ ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sh(s[1])])])}
+/* 1,250.50 أو 1250,50 أو 1,250 */
+const num=v=>{let s=digits(v||'').trim();if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');return/^\d+(\.\d+)?$|^\.\d+$/.test(s)?+s:s};
+function exportX(){const cs=live().sort((a,b)=>a.no-b.no);if(!cs.length)return toast('ما في كروت لسا');
+ const lg=c=>c.log.filter(l=>l.t.trim()).map(l=>`${l.d}: ${l.t}`).join('\n');
+ return give(xlsx([['الشركات',[['رقم الكرت','الشركة','الشغل','الأهمية','ملاحظات المعرض','الأسعار','العينات','التواصل','ملاحظات المتابعة','الشخص','الوظيفة','التلفون','واتساب','الإيميل','الموقع','البلد','الستاند','المعرض','التاريخ'],...cs.map(c=>[c.no,c.company,c.acts.join('، '),RATE[c.rating],c.notes,...Object.keys(TODO).map(k=>stl(k,c.todo[k])),lg(c),c.person,c.job,c.phone,c.whatsapp,c.email,c.web,c.country,c.booth,c.fair,c.fairDate])]],
+ ['الأسعار',[['رقم الكرت','الشركة','المنتج','السعر','العملة','لكل','أقل كمية','شرط التسليم','مدة التوريد','البلد','المعرض'],...cs.flatMap(c=>c.prices.map(p=>[c.no,c.company,p.product,num(p.price),p.cur,p.unit,p.moq,p.term,p.lead,c.country,c.fair]))]]]),`كروت المعارض ${today()}.xlsx`)}
+let ready=null;
+async function backup(){if(ready){const b=ready;ready=null;return give(b,`نسخة كروت المعارض ${today()}.json`)}
+ toast('عم جهّز النسخة…',60000);const cs=live(),parts=['{"v":1,"cards":',JSON.stringify(cs),',"opts":',JSON.stringify(opts()),',"photos":['];let miss=0,n=0;
+ for(const c of cs)for(const p of c.photos){const x=await photo(p.id);if(x)parts.push((n++?',':'')+JSON.stringify(x));else miss++}
+ parts.push(']}');ready=new Blob(parts,{type:'application/json'});
+ toast(miss?`انتبه: ${miss} صورة ناقصة لأنها مو على هالجهاز`:'النسخة جاهزة، اضغط حفظ الملف',6000);
+ const b=document.querySelector('[data-a=backup]');if(b){b.textContent='حفظ الملف';b.classList.add('go')}}
+async function restore(f){let d;try{d=JSON.parse(await f.text());if(!Array.isArray(d.cards)||!Array.isArray(d.photos))throw 0}catch{return toast('هالملف مو نسخة احتياطية صحيحة',5000)}
+ let n=0;const taken=new Set();try{if(Array.isArray(d.opts)){const m=opts(),x=d.opts.filter(a=>!m.some(b=>norm(a)===norm(b)));if(x.length)await setOpts([...m,...x])}
+ for(const r of d.cards){const c=fix({...blank(),...r}),l=CARDS.get(c.id);if(!l||l.deleted||c.updatedAt>l.updatedAt){if(l?.deleted)c.updatedAt=Date.now();CARDS.set(c.id,c);await saveQ('cards',c);taken.add(c.id);n++}}
+ for(const p of d.photos)if(taken.has(p.cardId))await saveQ('photos',p);render();toast(`رجع ${n} كرت`);sync()}catch(e){saveErr(e)}}
+
+/* ---------- الأزرار ---------- */
+const go=v=>{S.v=v;render();scrollTo(0,0)};
+const openCard=c=>{S.cur=c;go('edit')};
+const A={
+ new(){openCard(blank())},next(){flush();openCard(blank())},open(b){openCard(CARDS.get(b.dataset.id))},
+ back(){flush();S.cur=null;go('home')},home(){go('home')},set(){ready=null;go('set')},
+ flt(b){S.flt=b.dataset.k;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));list()},
+ shot(b){kind=b.dataset.k;$('#cam').click()},lib(){kind=S.cur.photos.some(p=>p.kind==='front')?'product':'front';$('#lib').click()},
+ view(b){viewer(b.dataset.id)},closeview(){$('#view').hidden=true;$('#view').innerHTML=''},
+ async delphoto(b){if(!confirm('حذف الصورة؟ ما بترجع.'))return;const c=S.cur,id=b.dataset.id;c.photos=c.photos.filter(p=>p.id!==id);
+  if(!c.photos.length)c.thumb='';try{await touch(c,true);await dropPhoto(id)}catch(e){return saveErr(e)}A.closeview();drawPhotos();sync()},
+ rate(b){S.cur.rating=b.dataset.k;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));touch(S.cur)},
+ todo(b){S.cur.todo[b.dataset.k]=+b.dataset.v;$('#todo').innerHTML=todos();touch(S.cur)},
+ addlog(){S.cur.log.unshift({d:today(),t:''});$('#log').innerHTML=logs();$('#log textarea').focus()},
+ dellog(b){const i=+b.dataset.i;if(S.cur.log[i].t.trim()&&!confirm('حذف الملاحظة؟'))return;S.cur.log.splice(i,1);$('#log').innerHTML=logs();touch(S.cur)},
+ act(b){const c=S.cur,a=b.dataset.k;c.acts=has(c,a)?c.acts.filter(x=>norm(x)!==norm(a)):[...c.acts,a];b.setAttribute('aria-pressed',has(c,a));touch(c)},
+ async addact(){const v=$('#na').value.trim();if(!v)return toast('اكتب الشغل الجديد');const ex=allActs().find(a=>norm(a)===norm(v)),a=ex||v,c=S.cur;
+  if(!ex)await setOpts([...opts(),v]);if(!has(c,a))c.acts.push(a);$('#na').value='';$('#acts').innerHTML=actBtns();touch(c)},
+ async addopt(){const v=$('#na').value.trim();if(!v)return toast('اكتب الشغل الجديد');if(allActs().some(a=>norm(a)===norm(v)))return toast('موجود من قبل');await setOpts([...opts(),v]);render()},
+ async renopt(b){const a=b.dataset.k,v=(prompt('الاسم الجديد',a)||'').trim();if(!v||v===a)return;
+  const l=opts().map(x=>norm(x)===norm(a)?v:x);await setOpts([...new Map(l.map(x=>[norm(x),x])).values()]);
+  for(const c of live())if(has(c,a)){c.acts=[...new Map(c.acts.map(x=>norm(x)===norm(a)?v:x).map(x=>[norm(x),x])).values()];c.updatedAt=Date.now();await saveQ('cards',c)}if(S.act===a)S.act='';render();sync()},
+ async delopt(b){const a=b.dataset.k,n=live().filter(c=>has(c,a)).length;if(n)return toast(`مستعمل عند ${n} شركة، شيله منهم أول أو عدّل اسمه`,5000);if(!confirm(`حذف «${a}» من الخيارات؟`))return;await setOpts(opts().filter(x=>norm(x)!==norm(a)));if(S.act===a)S.act='';render()},
+ async mode(b){const k=b.dataset.k;if(k===MODE)return;if(k==='on'&&pending){const n=(await keys('queue')).filter(x=>x.startsWith('photos:')).length;if(!confirm(`رح يرفع ${pending} عنصر${n?`، منهم ${n} صورة (تقريباً ${(n*.17).toFixed(1)} ميجا)`:''}. أكمل؟`))return}
+  MODE=k;await put('kv',k,'mode');await tellSW();document.querySelectorAll('.net button').forEach(x=>x.setAttribute('aria-pressed',x===b));netText();status();if(k==='on'){startFB();sync()}},
+ addprice(){const l=S.cur.prices.at(-1);S.cur.prices.push({product:'',price:'',cur:l?.cur||'USD',unit:l?.unit||'',moq:'',term:l?.term||'',lead:''});$('#prices').innerHTML=prices();touch(S.cur);document.querySelector('.price:last-child input').focus()},
+ delprice(b){if(!confirm('حذف هالسعر؟'))return;S.cur.prices.splice(+b.dataset.i,1);$('#prices').innerHTML=prices();touch(S.cur)},
+ parse(){const t=$('#paste').value;if(!t.trim())return toast('الصق النص أول');const o=parseCard(t),c=S.cur;let n=0;
+  for(const k in o)if(o[k]&&!c[k]){c[k]=o[k];const i=document.querySelector(`[data-f=${k}]`);if(i)i.value=o[k];n++}
+  if(!n)return toast('ما لقيت شي جديد أحطه بالخانات');touch(c);$('#act').innerHTML=acts();toast(`تعبّى ${n} خانات، راجعهم`)},
+ async del(){const c=S.cur;if(!c.no)return A.back();if(!confirm(`حذف «${c.company||'كرت رقم '+c.no}» مع صوره؟ ما بيرجع.`))return;
+  const ph=c.photos;Object.assign(c,{deleted:true,photos:[],thumb:'',prices:[],todo:{},acts:[],log:[]});for(const k of['company','notes','person','job','phone','whatsapp','email','web','country','booth'])c[k]='';
+  try{await touch(c,true);for(const p of ph)await dropPhoto(p.id)}catch(e){return saveErr(e)}S.cur=null;go('home');toast('انحذف');sync()},
+ async fair(){FAIR={name:$('#fn').value.trim(),date:$('#fd')?.value||FAIR.date};await put('kv',FAIR,'fair').catch(saveErr);if(!FAIR.name)return toast('اكتب اسم المعرض');toast('انحفظ');go('home')},
+ xlsx(){exportX()},backup(){backup()},restore(){$('#rst').click()},
+ async cfg(){const o=parseCfg($('#cfg').value);if(!o)return toast('الكود ناقص، انسخه كامل من Firebase',5000);F.cfg=o;await put('kv',o,'cfg');render();await startFB();if(!F.ready)toast('انحفظ، بس لازم إنترنت ليكمل',5000)},
+ async uncfg(){if(!confirm('تغيير الربط؟ الكروت بتضل على الموبايل.'))return;await del('kv','cfg');location.reload()},
+ async in(b){if(MODE==='off')return toast('إنت على أوفلاين. شغّل أونلاين من الصفحة الرئيسية');b.disabled=true;await startFB();if(!F.ready){b.disabled=false;return toast('ما في اتصال بـ Firebase، جرب لما يرجع النت',5000)}
+  try{await F.au.signInWithEmailAndPassword(F.auth,$('#em').value.trim(),$('#pw').value)}catch(e){b.disabled=false;toast(/network/.test(e.code)?'ما في إنترنت':/credential|password|user|email/.test(e.code)?'الإيميل أو كلمة السر غلط':'ما زبط الدخول: '+e.code,6000)}},
+ async out(){if(pending&&!confirm('في بيانات لسا ما انرفعت. خروج؟'))return;await F.au.signOut(F.auth)},sync(){if(MODE==='off')return toast('إنت على أوفلاين. شغّل أونلاين من الصفحة الرئيسية');sync().then(()=>{if(S.v==='set')render()})}
+};
+const tellSW=async()=>{try{const c=await caches.open('fair-mode');await c.put('mode',new Response(MODE))}catch{}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if('n'in d){const v=digits(t.value);if(v!==t.value){const p=t.selectionStart;t.value=v;try{t.setSelectionRange(p,p)}catch{}}}
+ if(t.id==='q'){S.q=t.value;list()}else if(t.id==='ff'){S.fair=t.value;list()}else if(t.id==='fa'){S.act=t.value;list()}
+ else if('l'in d){S.cur.log[+t.closest('.price').dataset.i].t=t.value;touch(S.cur)}
+ else if(d.f){S.cur[d.f]=t.value;touch(S.cur);if(/phone|whatsapp|email|web/.test(d.f))$('#act').innerHTML=acts()}
+ else if(d.p){S.cur.prices[+t.closest('.price').dataset.i][d.p]=t.value;touch(S.cur)}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||!e.target.matches('input'))return;e.preventDefault();if(e.target.id==='na')return S.v==='edit'?A.addact():A.addopt();
+ const f=[...document.querySelectorAll('main input,main textarea,main select')].filter(x=>x.offsetParent);const n=f[f.indexOf(e.target)+1];n&&e.target.id!=='q'?n.focus():e.target.blur()});
+for(const id of['cam','lib'])$('#'+id).addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';addPhotos(f)});
+$('#rst').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)restore(f)});
+addEventListener('online',()=>sync());addEventListener('pagehide',()=>flush());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(db)sync()});
+(async()=>{try{db=await openDB()}catch{$('#m').innerHTML='<div class="empty">المتصفح مانع الحفظ. افتح البرنامج بوضع عادي مو خاص.</div>';return}
+ for(const c of await all('cards'))CARDS.set(c.id,fix(c));MODE=await get('kv','mode')||'on';await tellSW();FAIR=await get('kv','fair')||FAIR;F.cfg=await get('kv','cfg')||null;render();
+ navigator.storage?.persist?.();if('serviceWorker'in navigator&&!(MODE==='off'&&navigator.serviceWorker.controller))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ startFB();sync();setInterval(()=>{if(pending&&!document.hidden)sync()},60000)})();
+</script>
+</body>
+</html>
