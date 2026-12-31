@@ -1,5 +1,5 @@
 // بيخلي البرنامج يفتح بدون إنترنت
-const C='fair-cards-v2',FB='https://www.gstatic.com/firebasejs/10.12.2/';
+const C='fair-cards-v5',FB='https://www.gstatic.com/firebasejs/10.12.2/';
 const SHELL=['./','index.html','manifest.json','icon.png'];
 const SDK=['firebase-app.js','firebase-auth.js','firebase-firestore-lite.js'].map(f=>FB+f);
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{await c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})));await Promise.allSettled(SDK.map(u=>c.add(u)));self.skipWaiting()})));
